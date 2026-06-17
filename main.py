@@ -35,15 +35,47 @@ else:
 
     settings_data = deepcopy(default_settings_data)
 
+help_examples =\
+f"""
+Example 1: Splitting
+
+There is a file named: "hello.pdf" in the current directory your terminal is in (CWD). 
+You can run the command: `filesplit hello.pdf` to split the file into 8 MB chunks with the file extension `{extension}_<chunk-number>`
+That would generate files like: `hello.pdf.{extension}_1`, `hello.pdf.{extension}_2`, `hello.pdf.{extension}_3`, etc.
+
+---
+Example 2: Custom Splitting Chunk Size
+
+There is a file named: "hello.pdf" in the current directory your terminal is in (CWD). 
+You can run the command: `filesplit --chunk 10 hello.pdf` to split the file into 10 MB chunks with the file extension `{extension}_<chunk-number>`
+That would generate files like: `hello.pdf.{extension}_1`, `hello.pdf.{extension}_2`, `hello.pdf.{extension}_3`, etc.
+
+---
+Example 3: Concatenation
+
+There is a couple of files with the name `hello.pdf.{extension}_<chunk-number>` in the current directory your terminal is in (CWD).
+You can run the command:  `filesplit -c help.pdf` to concatenate the chunk files with the file extension `{extension}_<chunk-number>` to one file called `hello.pdf`.
+
+### THE END ###
+""".split("---")
+
+def print_examples() -> str:
+    for i in help_examples:
+        print(i)
+        input("Press enter to read another example (or Ctrl + C to quit)...")
+    return "Thats all!"
+
 parser = argparse.ArgumentParser(
     prog="FileSplit",
-    description="Splits files so you can sneak them past file size limits on some certain chatting apps (YKYK)"
+    description="Splits files so you can sneak them past file size limits on some certain chatting apps (YKYK)",
+    epilog=f"You can change the command settings at: {SETTINGS_PATH}"
     )
 
-parser.add_argument("input", type=str, help="filename of the file you wish to split.")
+parser.add_argument("input", type=str, help="filename of the file(s) you wish to split or concatenate")
 parser.add_argument("-v", "--version", action="version", version=VERSION)
-parser.add_argument("--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with. (default: {settings_data['chunk_size']})")
-parser.add_argument("-c", "--concatenate", action="store_true", help="enables concatenate mode.")
+parser.add_argument("--examples", action="version", version=print_examples(), help="shows examples regarding how to use this command")
+parser.add_argument("--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with (default: {settings_data['chunk_size']})")
+parser.add_argument("-c", "--concatenate", action="store_true", help="enables concatenate mode")
 
 args = parser.parse_args()
 
@@ -75,6 +107,9 @@ def split_files(input_filename: Path):
             part_number += 1
 
         print(f"\nSplit complete. Created {part_number - 1} parts.")
+
+def concatenate_files(input_filename: Path):
+    pass
 
 if concat_flag:
     pass
