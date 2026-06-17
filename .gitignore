@@ -225,5 +225,5 @@ __marimo__/
 # (added) Test directory
 /test/
 
-# (Added) App generated files
+# (added) Settings generated files
 /settings.json
