@@ -5,12 +5,12 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_PATH = os.path.join(SCRIPT_DIR, "settings.json")
 
 default_settings_data = {
-    "chunk_size" : 8
+    "chunk_size" : 8 # in MB
 }
 
 settings_data = {}
 
-extension = "sf_part_"
+extension = "sf_part"
 
 if os.path.isfile(SETTINGS_PATH):
     with open(SETTINGS_PATH) as f:
@@ -33,5 +33,26 @@ else:
 
     settings_data = deepcopy(default_settings_data)
 
-def split_files(input_file, chunk_size):
-    pass
+
+
+def split_files(input_filename):
+    chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
+
+    part_number = 1
+
+    with open(input_filename, "rb") as f:
+        while True:
+            data = f.read(chunk_size_in_bytes)
+            
+            if not data:
+                break
+            
+            output_filename = f"{extension}_{part_number}"
+
+            with open(output_filename, "wb") as of:
+                of.write(data)
+                print(f"Created: {output_filename} ({len(data)} bytes)")
+
+            part_number += 1
+
+        print(f"\nSplit complete. Created {part_number - 1} parts.")
