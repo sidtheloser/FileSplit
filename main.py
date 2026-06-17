@@ -1,8 +1,9 @@
-import argparse, os, json
+import argparse, json
+from pathlib import Path
 from copy import deepcopy
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-SETTINGS_PATH = os.path.join(SCRIPT_DIR, "settings.json")
+SCRIPT_DIR = Path(__file__).resolve().parent
+SETTINGS_PATH = SCRIPT_DIR / "settings.json"
 VERSION = "1.0.0"
 
 default_settings_data = {
@@ -13,7 +14,7 @@ settings_data = {}
 
 extension = "sf_part"
 
-if os.path.isfile(SETTINGS_PATH):
+if SETTINGS_PATH.is_file():
     with open(SETTINGS_PATH) as f:
         settings_data = json.load(f)
 
@@ -41,16 +42,18 @@ parser = argparse.ArgumentParser(
 
 parser.add_argument("input", type=str, help="filename of the file you wish to split.")
 parser.add_argument("-v", "--version", action="version", version=VERSION)
-parser.add_argument("-c", "--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with. (default: {settings_data['chunk_size']})")
+parser.add_argument("--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with. (default: {settings_data['chunk_size']})")
+parser.add_argument("-c", "--concatenate", action="store_true", help="enables concatenate mode.")
 
 args = parser.parse_args()
 
 input_value = args.input
 settings_data["chunk_size"] = args.chunk
+concat_flag = args.concatenate
 
 print(input_value, settings_data["chunk_size"])
 
-def split_files(input_filename):
+def split_files(input_filename: Path):
     chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
 
     part_number = 1
@@ -62,16 +65,19 @@ def split_files(input_filename):
             if not data:
                 break
             
-            output_filename = f"{input_filename}.{extension}_{part_number}"
+            output_filename = Path(f"{input_filename}.{extension}_{part_number}")
 
             with open(output_filename, "wb") as of:
                 of.write(data)
                 print(f"Created: {output_filename} ({len(data)} bytes)")
+                print(output_filename)
 
             part_number += 1
 
         print(f"\nSplit complete. Created {part_number - 1} parts.")
 
-split_files(input_value)
+if concat_flag:
+    pass
 
-# TODO: Add concatenation now.
+else:
+    split_files(input_value)
