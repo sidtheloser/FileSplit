@@ -3,6 +3,7 @@ from copy import deepcopy
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_PATH = os.path.join(SCRIPT_DIR, "settings.json")
+VERSION = "1.0.0"
 
 default_settings_data = {
     "chunk_size" : 8 # in MB
@@ -33,7 +34,21 @@ else:
 
     settings_data = deepcopy(default_settings_data)
 
+parser = argparse.ArgumentParser(
+    prog="FileSplit",
+    description="Splits files so you can sneak them past file size limits on some certain chatting apps (YKYK)"
+    )
 
+parser.add_argument("input", type=str, help="filename of the file you wish to split.")
+parser.add_argument("-v", "--version", action="version", version=VERSION)
+parser.add_argument("-c", "--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with. (default: {settings_data['chunk_size']})")
+
+args = parser.parse_args()
+
+input_value = args.input
+settings_data["chunk_size"] = args.chunk
+
+print(input_value, settings_data["chunk_size"])
 
 def split_files(input_filename):
     chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
@@ -47,7 +62,7 @@ def split_files(input_filename):
             if not data:
                 break
             
-            output_filename = f"{extension}_{part_number}"
+            output_filename = f"{input_filename}.{extension}_{part_number}"
 
             with open(output_filename, "wb") as of:
                 of.write(data)
@@ -56,3 +71,7 @@ def split_files(input_filename):
             part_number += 1
 
         print(f"\nSplit complete. Created {part_number - 1} parts.")
+
+split_files(input_value)
+
+# TODO: Add concatenation now.
