@@ -221,3 +221,9 @@ __marimo__/
 
 # (added) MacOS system files
 .DS_Store
+
+# (added) Test directory
+/test/
+
+# (Added) App generated files
+/settings.json
