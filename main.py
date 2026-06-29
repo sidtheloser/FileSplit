@@ -7,12 +7,11 @@ SETTINGS_PATH = SCRIPT_DIR / "settings.json"
 VERSION = "1.0.0"
 
 default_settings_data = {
-    "chunk_size" : 8 # in MB
+    "chunk_size" : 8, # in MB
+    "file_extension" : "sf_part" 
 }
 
 settings_data = {}
-
-extension = "sf_part"
 
 if SETTINGS_PATH.is_file():
     with open(SETTINGS_PATH) as f:
@@ -34,6 +33,8 @@ else:
         json.dump(default_settings_data, f, indent=4, sort_keys=True)
 
     settings_data = deepcopy(default_settings_data)
+
+extension = settings_data["file_extension"]
 
 help_examples =\
 f"""
@@ -59,11 +60,14 @@ You can run the command:  `filesplit -c help.pdf` to concatenate the chunk files
 ### THE END ###
 """.split("---")
 
-def print_examples() -> str:
-    for i in help_examples:
-        print(i)
-        input("Press enter to read another example (or Ctrl + C to quit)...")
-    return "Thats all!"
+class PrintExamples(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        for i in help_examples:
+            print(i)
+            input("Press enter to read another example (or Ctrl + C to quit)...")
+        print("Thats all!")
+        exit()
+    
 
 parser = argparse.ArgumentParser(
     prog="FileSplit",
@@ -73,7 +77,7 @@ parser = argparse.ArgumentParser(
 
 parser.add_argument("input", type=str, help="filename of the file(s) you wish to split or concatenate")
 parser.add_argument("-v", "--version", action="version", version=VERSION)
-parser.add_argument("--examples", action="version", version=print_examples(), help="shows examples regarding how to use this command")
+parser.add_argument("--examples", action=PrintExamples, nargs=0, help="shows examples regarding how to use this command")
 parser.add_argument("--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with (default: {settings_data['chunk_size']})")
 parser.add_argument("-c", "--concatenate", action="store_true", help="enables concatenate mode")
 
