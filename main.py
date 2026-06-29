@@ -81,7 +81,7 @@ parser.add_argument("-c", "--concatenate", action="store_true", help="enables co
 
 args = parser.parse_args()
 
-input_value = args.input
+input_value = Path(args.input)
 settings_data["chunk_size"] = args.chunk
 concat_flag = args.concatenate
 
@@ -106,18 +106,34 @@ def split_files(input_filename: Path):
 
             part_number += 1
 
-        print(f"\nSplit complete. Created {part_number - 1} parts.")
+        print(f"\nSplit complete. Created {part_number - 1} parts. Saved to `{input_filename.resolve().parent}`")
 
 def concatenate_files(input_filename: Path):
     chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
 
     part_number = 1
 
-    test = Path(input_value + f".{part_number}_{settings_data['file_extension']}")
+    test = Path(str(input_value) + f".{part_number}_{settings_data['file_extension']}")
 
     if not test.exists():
         print(f"File not found '{test}'! Please use the initial file name of the chunks without '.<chunk-number>_{settings_data['file_extension']}'")
         exit()
+
+    open(input_filename, "wb").close() # makes the file empty
+
+    with open(input_filename, "ab") as combined_file:
+        while True:
+            chunked_filename = Path(str(input_value) + f".{part_number}_{settings_data['file_extension']}")
+
+            if not chunked_filename.exists():
+                print(f"\nAll parts ({part_number-1} parts) combined to '{input_filename.resolve()}'")
+                break
+
+            with open(chunked_filename, "rb") as chunked_file:
+                combined_file.write(chunked_file.read())
+                print(f"Added: {chunked_filename} to {input_filename}")
+
+            part_number += 1
 
 if concat_flag:
     concatenate_files(input_value)
