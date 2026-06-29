@@ -56,7 +56,7 @@ There is a couple of files with the name `hello.pdf.{settings_data['file_extensi
 You can run the command:  `filesplit -c help.pdf` to concatenate the chunk files with the file extension `{settings_data['file_extension']}_<chunk-number>` to one file called `hello.pdf`.
 
 ### THE END ###
-""".split("---")
+""".split("---") # TODO: update the help text with the new file extension formatting
 
 class PrintExamples(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
@@ -85,8 +85,6 @@ input_value = args.input
 settings_data["chunk_size"] = args.chunk
 concat_flag = args.concatenate
 
-print(input_value, settings_data["chunk_size"])
-
 def split_files(input_filename: Path):
     chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
 
@@ -99,7 +97,7 @@ def split_files(input_filename: Path):
             if not data:
                 break
             
-            output_filename = Path(f"{input_filename}.{settings_data["file_extension"]}_{part_number}")
+            output_filename = Path(f"{input_filename}.{part_number}_{settings_data['file_extension']}")
 
             with open(output_filename, "wb") as of:
                 of.write(data)
@@ -111,10 +109,18 @@ def split_files(input_filename: Path):
         print(f"\nSplit complete. Created {part_number - 1} parts.")
 
 def concatenate_files(input_filename: Path):
-    pass
+    chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
+
+    part_number = 1
+
+    test = Path(input_value + f".{part_number}_{settings_data['file_extension']}")
+
+    if not test.exists():
+        print(f"File not found '{test}'! Please use the initial file name of the chunks without '.<chunk-number>_{settings_data['file_extension']}'")
+        exit()
 
 if concat_flag:
-    pass
+    concatenate_files(input_value)
 
 else:
     split_files(input_value)
