@@ -1,6 +1,7 @@
 import argparse, json
 from pathlib import Path
 from copy import deepcopy
+import sys
 
 DATA_DIR = Path.home() / "AppData/Roaming/filesplit-windows/"
 
@@ -68,7 +69,7 @@ class PrintExamples(argparse.Action):
             print(i)
             input("Press enter to read another example (or Ctrl + C to quit)...")
         print("Thats all!")
-        exit()
+        sys.exit()
     
 
 parser = argparse.ArgumentParser(
@@ -121,7 +122,7 @@ def concatenate_files(input_filename: Path):
 
     if not test.exists():
         print(f"File not found '{test}'! Please use the initial file name of the chunks without '.<chunk-number>_{settings_data['file_extension']}'")
-        exit()
+        sys.exit()
 
     open(input_filename, "wb").close() # makes the file empty
 
