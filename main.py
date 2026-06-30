@@ -2,8 +2,12 @@ import argparse, json
 from pathlib import Path
 from copy import deepcopy
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-SETTINGS_PATH = SCRIPT_DIR / "settings.json"
+DATA_DIR = Path.home() / "AppData/Roaming/filesplit-windows/"
+
+if not DATA_DIR.exists():
+    DATA_DIR.mkdir()
+
+SETTINGS_PATH = DATA_DIR / "settings.json"
 VERSION = "1.0.0"
 
 default_settings_data = {
