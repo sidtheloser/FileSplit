@@ -39,24 +39,24 @@ f"""
 Example 1: Splitting
 
 There is a file named: "hello.pdf" in the current directory your terminal is in (CWD). 
-You can run the command: `filesplit hello.pdf` to split the file into 8 MB chunks with the file extension `{settings_data['file_extension']}_<chunk-number>`
-That would generate files like: `hello.pdf.{settings_data['file_extension']}_1`, `hello.pdf.{settings_data['file_extension']}_2`, `hello.pdf.{settings_data['file_extension']}_3`, etc.
+You can run the command: `filesplit hello.pdf` to split the file into 8 MB chunks with the file extension `<chunk-number>_{settings_data['file_extension']}`
+That would generate files like: `hello.pdf.1_{settings_data['file_extension']}`, `hello.pdf.2_{settings_data['file_extension']}`, `hello.pdf.3_{settings_data['file_extension']}`, etc.
 
 ---
-Example 2: Custom Splitting Chunk Size
+Example 2: Custom Temporary Splitting Chunk Size
 
 There is a file named: "hello.pdf" in the current directory your terminal is in (CWD). 
-You can run the command: `filesplit --chunk 10 hello.pdf` to split the file into 10 MB chunks with the file extension `{settings_data['file_extension']}_<chunk-number>`
-That would generate files like: `hello.pdf.{settings_data['file_extension']}_1`, `hello.pdf.{settings_data['file_extension']}_2`, `hello.pdf.{settings_data['file_extension']}_3`, etc.
+You can run the command: `filesplit --chunk 10 hello.pdf` to split the file into 10 MB chunks with the file extension `<chunk-number>_{settings_data['file_extension']}`
+That would generate files like: `hello.pdf.1_{settings_data['file_extension']}`, `hello.pdf.2_{settings_data['file_extension']}`, `hello.pdf.3_{settings_data['file_extension']}`, etc.
 
 ---
 Example 3: Concatenation
 
-There is a couple of files with the name `hello.pdf.{settings_data['file_extension']}_<chunk-number>` in the current directory your terminal is in (CWD).
-You can run the command:  `filesplit -c help.pdf` to concatenate the chunk files with the file extension `{settings_data['file_extension']}_<chunk-number>` to one file called `hello.pdf`.
+There is a couple of files with the name `hello.pdf.<chunk-number>_{settings_data['file_extension']}` in the current directory your terminal is in (CWD).
+You can run the command:  `filesplit -c help.pdf` to concatenate the chunk files with the file extension `<chunk-number>_{settings_data['file_extension']}` to one file called `hello.pdf`.
 
 ### THE END ###
-""".split("---") # TODO: update the help text with the new file extension formatting
+""".split("---")
 
 class PrintExamples(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
