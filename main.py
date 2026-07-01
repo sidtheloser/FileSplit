@@ -114,8 +114,6 @@ def split_files(input_filename: Path):
         print(f"\nSplit complete. Created {part_number - 1} parts. Saved to `{input_filename.resolve().parent}`")
 
 def concatenate_files(input_filename: Path):
-    chunk_size_in_bytes = settings_data["chunk_size"] * 1024 * 1024
-
     part_number = 1
 
     test = Path(str(input_value) + f".{part_number}_{settings_data['file_extension']}")
