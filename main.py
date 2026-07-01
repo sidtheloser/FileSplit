@@ -3,6 +3,8 @@ from pathlib import Path
 from copy import deepcopy
 import sys
 
+# TODO: add gui
+
 DATA_DIR = Path.home() / "AppData/Roaming/filesplit-windows/"
 
 if not DATA_DIR.exists():
