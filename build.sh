@@ -1,0 +1,1 @@
+pyinstaller --noconfirm --onedir --console --name "filesplit"  "./main.py"
