@@ -9,7 +9,7 @@ if not DATA_DIR.exists():
     DATA_DIR.mkdir()
 
 SETTINGS_PATH = DATA_DIR / "settings.json"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 default_settings_data = {
     "chunk_size" : 8, # in MB
