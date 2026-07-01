@@ -80,7 +80,7 @@ parser = argparse.ArgumentParser(
     epilog=f"You can change the command settings at: {SETTINGS_PATH}"
     )
 
-parser.add_argument("input", type=str, help="filename of the file(s) you wish to split or concatenate")
+parser.add_argument("input", type=str, nargs="?", help="filename of the file(s) you wish to split or concatenate")
 parser.add_argument("-v", "--version", action="version", version=VERSION)
 parser.add_argument("--examples", action=PrintExamples, nargs=0, help="shows examples regarding how to use this command")
 parser.add_argument("--chunk", type=int, default=settings_data["chunk_size"], help=f"temporary changes the chunk size (in MB) the app splits a file with (default: {settings_data['chunk_size']})")
@@ -88,7 +88,11 @@ parser.add_argument("-c", "--concatenate", action="store_true", help="enables co
 
 args = parser.parse_args()
 
-input_value = Path(args.input)
+if args.input is not None:
+    input_value = Path(args.input)
+else:
+    print("Lol") # TODO: add gui flags and get gui implemented
+    quit()
 settings_data["chunk_size"] = args.chunk
 concat_flag = args.concatenate
 
